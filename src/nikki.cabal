@@ -25,7 +25,7 @@ executable nikki
   ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
-    , HTTP ==4000.2.*
+    , HTTP >=4000.2 && <4001
     , Hipmunk >=5.2.0.6
     , LibZip >=0.2.0.4
     , MonadCatchIO-transformers >=0.2.2.2
@@ -63,7 +63,7 @@ executable nikki
     , transformers
     , uniplate >=1.6
     , utf8-string
-    , vector ==0.10.*
+    , vector >=0.10 && <0.12
   if flag(devel)
     ghc-options: -O0
   else
@@ -264,7 +264,7 @@ test-suite slow
   ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
-    , HTTP ==4000.2.*
+    , HTTP >=4000.2 && <4001
     , Hipmunk >=5.2.0.6
     , LibZip >=0.2.0.4
     , MonadCatchIO-transformers >=0.2.2.2
@@ -303,7 +303,7 @@ test-suite slow
     , transformers
     , uniplate >=1.6
     , utf8-string
-    , vector ==0.10.*
+    , vector >=0.10 && <0.12
   if os(linux)
     extra-lib-dirs:
         cpp/dist
@@ -511,7 +511,7 @@ test-suite spec
   ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
-    , HTTP ==4000.2.*
+    , HTTP >=4000.2 && <4001
     , Hipmunk >=5.2.0.6
     , LibZip >=0.2.0.4
     , MonadCatchIO-transformers >=0.2.2.2
@@ -551,7 +551,7 @@ test-suite spec
     , transformers
     , uniplate >=1.6
     , utf8-string
-    , vector ==0.10.*
+    , vector >=0.10 && <0.12
   if os(linux)
     extra-lib-dirs:
         cpp/dist

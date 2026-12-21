@@ -12,13 +12,6 @@ packages:
   original:
     hackage: binary-0.7.6.1
 - completed:
-    hackage: vector-0.10.12.3@sha256:3d7ba0b3038238c5be99e9c8fd9910b2206aba050bb133b5efbd3904b83304cf,5669
-    pantry-tree:
-      size: 3202
-      sha256: 23bb8040fc5ffaaa8d23a02934cbccb46100b0ced631028e778d076532455c44
-  original:
-    hackage: vector-0.10.12.3
-- completed:
     hackage: binary-communicator-1.0.2.2@sha256:49bb147b0003a913e29cc30553ea5398a8c11a68631e8d2569a3693581bfc0fa,805
     pantry-tree:
       size: 220

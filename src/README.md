@@ -45,10 +45,11 @@ Run the game in place with:
 `BUILD_JOBS` can be set to override the default parallelism of the C++ build,
 for example `BUILD_JOBS=2 ./build-qtwrapper.sh`.
 
-The vendored `HTTP` and `MonadCatchIO-transformers` packages relax old
-`base`/`transformers` bounds for GHC 8.0.1. The vendored `clocked` 0.4.1.4
-package updates its Linux pkg-config dependency from Qt4's `QtCore` to Qt5's
-`Qt5Core`. Further dependency modernization is still needed.
+The vendored `MonadCatchIO-transformers` package relaxes old
+`base`/`transformers` bounds for GHC 8.0.1. HTTP and vector use newer versions
+from LTS 7.0. The vendored `clocked` 0.4.1.4 package updates its Linux
+pkg-config dependency from Qt4's `QtCore` to Qt5's `Qt5Core`. Further
+dependency modernization is still needed.
 
 ## Feedback
 
