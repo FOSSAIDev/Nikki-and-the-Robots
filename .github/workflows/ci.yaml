@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - master
+    tags:
+      - "*"
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  all:
+    name: native build and test
+    runs-on: ubuntu-22.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes \
+            ca-certificates curl cmake g++ pkg-config libtinfo5 \
+            libzip-dev libopenal-dev libsndfile1-dev \
+            qtbase5-dev libqt5opengl5-dev
+
+      - name: Install Stack 2.7.5
+        run: |
+          curl -fL --retry 2 \
+            https://github.com/commercialhaskell/stack/releases/download/v2.7.5/stack-2.7.5-linux-x86_64-bin \
+            -o /tmp/stack-2.7.5
+          sudo install -m 755 /tmp/stack-2.7.5 /usr/local/bin/stack
+
+      - name: Build the Qt5 wrapper
+        run: |
+          cd src
+          ./build-qtwrapper.sh
+
+      - name: Install Haskell dependencies
+        run: |
+          cd src
+          stack build nikki --test --only-dependencies -j1
+
+      - name: Compile the game
+        run: |
+          cd src
+          stack build nikki --flag nikki:-devel -j1
+
+      - name: Test
+        run: |
+          cd src
+          export QT_QPA_PLATFORM=offscreen
+          export ALSOFT_DRIVERS=null
+          stack test nikki -j1
