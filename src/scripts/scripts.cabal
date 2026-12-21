@@ -31,7 +31,7 @@ executable writeEmptyTemplateLevel
       Qt5Core
   build-depends:
       FindBin
-    , HTTP >=4000.2 && <4001
+    , HTTP >=4000.4 && <4001
     , Hipmunk >=5.2.0.2
     , LibZip >=0.2.0.1
     , exceptions

@@ -40,6 +40,13 @@ packages:
   original:
     hackage: Hipmunk-5.2.0.17
 - completed:
+    hackage: HTTP-4000.4.1@sha256:ad36c6a1b3bc203b02751c8bffae8a684cc755661a2a567362cd4a0da1193c5e,6205
+    pantry-tree:
+      size: 1428
+      sha256: f3ea3cd9ce14e1bd756bf87759e8741562a988f9df1109a03d32abb6dd9b49f4
+  original:
+    hackage: HTTP-4000.4.1
+- completed:
     hackage: LibZip-1.0.1@sha256:a30ba8478aeead7458accfedb3cb710e9774195640d9a4d684951e7676f5854b,1349
     pantry-tree:
       size: 698

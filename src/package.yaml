@@ -29,7 +29,7 @@ dependencies:
 - FindBin >=0.0.5
 - hashable
 - Hipmunk >=5.2.0.6
-- HTTP >=4000.2 && <4001
+- HTTP >=4000.4 && <4001
 - LibZip >=0.2.0.4
 - exceptions
 - mtl ==2.* && ((<2.1 || >2.1))

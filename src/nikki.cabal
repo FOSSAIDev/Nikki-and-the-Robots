@@ -25,7 +25,7 @@ executable nikki
   ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
-    , HTTP >=4000.2 && <4001
+    , HTTP >=4000.4 && <4001
     , Hipmunk >=5.2.0.6
     , LibZip >=0.2.0.4
     , exceptions
@@ -264,7 +264,7 @@ test-suite slow
   ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
-    , HTTP >=4000.2 && <4001
+    , HTTP >=4000.4 && <4001
     , Hipmunk >=5.2.0.6
     , LibZip >=0.2.0.4
     , exceptions
@@ -511,7 +511,7 @@ test-suite spec
   ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
-    , HTTP >=4000.2 && <4001
+    , HTTP >=4000.4 && <4001
     , Hipmunk >=5.2.0.6
     , LibZip >=0.2.0.4
     , exceptions

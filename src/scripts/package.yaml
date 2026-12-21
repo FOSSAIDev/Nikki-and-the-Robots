@@ -36,7 +36,7 @@ dependencies:
 - clocked
 - cmdargs >=0.6.6
 - exceptions
-- HTTP >=4000.2 && <4001
+- HTTP >=4000.4 && <4001
 - temporary >=1.1.1
 - bytestring >=0.9.1.7
 - LibZip >=0.2.0.1

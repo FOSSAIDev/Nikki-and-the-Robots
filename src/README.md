@@ -46,8 +46,8 @@ Run the game in place with:
 for example `BUILD_JOBS=2 ./build-qtwrapper.sh`.
 
 Exception handling uses the `exceptions` package instead of the deprecated
-`MonadCatchIO-transformers` package. HTTP and vector use newer versions from
-LTS 7.0. The vendored `clocked` 0.4.1.4 package updates its Linux pkg-config
+`MonadCatchIO-transformers` package. HTTP 4000.4.1 and vector 0.11.0.0 replace
+the original pinned versions. The vendored `clocked` 0.4.1.4 package updates its Linux pkg-config
 dependency from Qt4's `QtCore` to Qt5's `Qt5Core`. Further dependency
 modernization is still needed.
 
