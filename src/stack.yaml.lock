@@ -5,6 +5,20 @@
 
 packages:
 - completed:
+    hackage: binary-0.7.6.1@sha256:914d97b5e31f41f03c5841f521e9da8cd3f32dd6b858722de7d543a0b1d53c49,4277
+    pantry-tree:
+      size: 1654
+      sha256: 900c21c3b65daf25e81048dc21c529b42f91a7b83a51428a5a2f9a7371493a3a
+  original:
+    hackage: binary-0.7.6.1
+- completed:
+    hackage: vector-0.10.12.3@sha256:3d7ba0b3038238c5be99e9c8fd9910b2206aba050bb133b5efbd3904b83304cf,5669
+    pantry-tree:
+      size: 3202
+      sha256: 23bb8040fc5ffaaa8d23a02934cbccb46100b0ced631028e778d076532455c44
+  original:
+    hackage: vector-0.10.12.3
+- completed:
     hackage: binary-communicator-1.0.2.2@sha256:49bb147b0003a913e29cc30553ea5398a8c11a68631e8d2569a3693581bfc0fa,805
     pantry-tree:
       size: 220
@@ -80,7 +94,7 @@ packages:
     commit: 499eaf9b6f6a964a611bbd5693dc744295db9147
 snapshots:
 - completed:
-    size: 285839
-    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/3/22.yaml
-    sha256: 2dbef28cadb2ba699f34699506150cc9f231278bf8791ff6d80cb00800128d3a
-  original: lts-3.22
+    size: 420375
+    url: https://raw.githubusercontent.com/commercialhaskell/stackage-snapshots/master/lts/7/0.yaml
+    sha256: 4856e097c0c66c60855b81d0b1bea42ce53b58df210abea1a9942ee6e34f944d
+  original: lts-7.0

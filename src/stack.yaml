@@ -1,4 +1,4 @@
-resolver: lts-3.22
+resolver: lts-7.0
 flags:
   nikki:
     devel: true
@@ -7,6 +7,10 @@ packages:
   - scripts
   - level-server
 extra-deps:
+  - ../vendor/HTTP
+  - ../vendor/MonadCatchIO-transformers
+  - binary-0.7.6.1
+  - vector-0.10.12.3
   - binary-communicator-1.0.2.2
   - bindings-libzip-1.0.1
   - ../vendor/clocked

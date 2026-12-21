@@ -14,8 +14,9 @@ sudo apt-get install \
   qtbase5-dev libqt5opengl5-dev
 ```
 
-The project uses its original Stackage LTS 3.22 resolver and GHC 7.10 series.
-Install Stack 2.7.5 locally; newer Stack releases reject the old Cabal version:
+The project currently uses Stackage LTS 7.0 and GHC 8.0.1 as an intermediate
+modernization step. Install Stack 2.7.5 locally; newer Stack releases reject
+the old Cabal version:
 
 ```bash
 mkdir -p "$HOME/.local/bin"
@@ -44,9 +45,10 @@ Run the game in place with:
 `BUILD_JOBS` can be set to override the default parallelism of the C++ build,
 for example `BUILD_JOBS=2 ./build-qtwrapper.sh`.
 
-A newer GHC requires a separate modernization of the Haskell code and
-dependencies. The vendored `clocked` 0.4.1.4 package only updates its Linux
-pkg-config dependency from Qt4's `QtCore` to Qt5's `Qt5Core`.
+The vendored `HTTP` and `MonadCatchIO-transformers` packages relax old
+`base`/`transformers` bounds for GHC 8.0.1. The vendored `clocked` 0.4.1.4
+package updates its Linux pkg-config dependency from Qt4's `QtCore` to Qt5's
+`Qt5Core`. Further dependency modernization is still needed.
 
 ## Feedback
 
