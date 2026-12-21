@@ -1,4 +1,4 @@
-{-# language FlexibleInstances, MultiParamTypeClasses, DeriveFunctor #-}
+{-# language FlexibleInstances, MultiParamTypeClasses, DeriveFunctor, RankNTypes #-}
 
 -- | state monad that can be caught
 
@@ -10,7 +10,7 @@ module Control.Monad.CatchState (
 
 import Control.Monad.State.Class
 import Control.Monad.IO.Class
-import Control.Monad.CatchIO as CatchIO
+import Control.Monad.Catch as Catch
 
 import Control.Concurrent.MVar
 
@@ -35,20 +35,31 @@ instance Monad m => Monad (CatchState state m) where
             tmp <- a mvar
             innerAction (b tmp) mvar
     return x = CatchState (const $ return x)
-instance MonadCatchIO m => MonadState state (CatchState state m) where
+instance (MonadIO m, MonadMask m) => MonadState state (CatchState state m) where
     get = CatchState $ \ mvar ->
-        block $ io $ readMVar mvar
+        mask_ $ io $ readMVar mvar
     put state = CatchState $ \ mvar ->
-        block $ io $ ignore $ swapMVar mvar state
+        mask_ $ io $ ignore $ swapMVar mvar state
 instance MonadIO m => MonadIO (CatchState state m) where
     liftIO = CatchState . const . liftIO
-instance MonadCatchIO m => MonadCatchIO (CatchState state m) where
+instance MonadThrow m => MonadThrow (CatchState state m) where
+    throwM = CatchState . const . throwM
+instance MonadCatch m => MonadCatch (CatchState state m) where
     catch (CatchState action) handler = CatchState $ \ mvar ->
-        CatchIO.catch (action mvar) (\ e -> innerAction (handler e) mvar)
-    block (CatchState action) = CatchState $ \ mvar ->
-        CatchIO.block $ action mvar
-    unblock (CatchState action) = CatchState $ \ mvar ->
-        CatchIO.unblock $ action mvar
+        Catch.catch (action mvar) (\ e -> innerAction (handler e) mvar)
+instance MonadMask m => MonadMask (CatchState state m) where
+    mask f = CatchState $ \ mvar ->
+        Catch.mask $ \ unmasked ->
+            innerAction (f (liftUnmasked unmasked)) mvar
+    uninterruptibleMask f = CatchState $ \ mvar ->
+        Catch.uninterruptibleMask $ \ unmasked ->
+            innerAction (f (liftUnmasked unmasked)) mvar
+
+-- | Lifts the restore function supplied by 'mask' to 'CatchState'.
+liftUnmasked :: (forall a. m a -> m a)
+             -> (forall a. CatchState state m a -> CatchState state m a)
+liftUnmasked unmasked action = CatchState $ \ mvar ->
+    unmasked $ innerAction action mvar
 
 runCatchState :: MonadIO m => CatchState state m a -> state -> m (a, state)
 runCatchState (CatchState action) state = do

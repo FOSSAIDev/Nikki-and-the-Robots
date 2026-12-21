@@ -34,7 +34,7 @@ executable writeEmptyTemplateLevel
     , HTTP >=4000.2 && <4001
     , Hipmunk >=5.2.0.2
     , LibZip >=0.2.0.1
-    , MonadCatchIO-transformers >=0.2.2.2
+    , exceptions
     , StateVar
     , aeson
     , attoparsec

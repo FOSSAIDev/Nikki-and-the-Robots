@@ -7,7 +7,6 @@ packages:
   - scripts
   - level-server
 extra-deps:
-  - ../vendor/MonadCatchIO-transformers
   - binary-0.7.6.1
   - binary-communicator-1.0.2.2
   - bindings-libzip-1.0.1

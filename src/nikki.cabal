@@ -28,7 +28,7 @@ executable nikki
     , HTTP >=4000.2 && <4001
     , Hipmunk >=5.2.0.6
     , LibZip >=0.2.0.4
-    , MonadCatchIO-transformers >=0.2.2.2
+    , exceptions
     , StateVar
     , aeson
     , base ==4.*
@@ -267,7 +267,7 @@ test-suite slow
     , HTTP >=4000.2 && <4001
     , Hipmunk >=5.2.0.6
     , LibZip >=0.2.0.4
-    , MonadCatchIO-transformers >=0.2.2.2
+    , exceptions
     , QuickCheck
     , StateVar
     , aeson
@@ -514,7 +514,7 @@ test-suite spec
     , HTTP >=4000.2 && <4001
     , Hipmunk >=5.2.0.6
     , LibZip >=0.2.0.4
-    , MonadCatchIO-transformers >=0.2.2.2
+    , exceptions
     , QuickCheck
     , StateVar
     , aeson

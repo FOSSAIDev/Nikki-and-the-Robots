@@ -31,7 +31,7 @@ dependencies:
 - Hipmunk >=5.2.0.6
 - HTTP >=4000.2 && <4001
 - LibZip >=0.2.0.4
-- MonadCatchIO-transformers >=0.2.2.2
+- exceptions
 - mtl ==2.* && ((<2.1 || >2.1))
 - network >=2.6
 - network-uri

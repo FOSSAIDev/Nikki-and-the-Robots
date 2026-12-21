@@ -21,7 +21,8 @@ module Graphics.Qt (
 import Data.Abelian
 import Data.Set
 
-import Control.Monad.CatchIO
+import Control.Monad.Catch
+import Control.Monad.IO.Class (MonadIO)
 import Control.Concurrent
 
 import Graphics.Qt.Types
@@ -67,7 +68,7 @@ qtRendering app window title windowSize renderCmd catcher initialSignals = do
         c -> ExitFailure c
 
 -- | sets a list of files that can be used as application icons (for the window manager)
-withApplicationIcon :: MonadCatchIO m => Ptr MainWindow -> [FilePath] -> m a -> m a
+withApplicationIcon :: (MonadIO m, MonadMask m) => Ptr MainWindow -> [FilePath] -> m a -> m a
 withApplicationIcon window iconPaths action =
     withQIcon $ \ qIcon -> do
         io $ mapM_ (addFileQIcon qIcon) iconPaths

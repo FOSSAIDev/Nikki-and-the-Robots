@@ -36,7 +36,7 @@ Executable level-server
         containers,
         data-accessor-mtl,
         mtl,
-        MonadCatchIO-transformers >= 0.2,
+        exceptions,
         vector >= 0.9,
         string-conversions,
         network,

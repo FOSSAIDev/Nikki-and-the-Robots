@@ -107,7 +107,8 @@ import qualified Data.ByteString.Unsafe as SBS
 import Text.Logging
 import Text.Printf
 
-import Control.Monad.CatchIO
+import Control.Monad.Catch
+import Control.Monad.IO.Class (MonadIO)
 import Control.Monad.State (evalStateT, get, put)
 import Control.Concurrent
 
@@ -159,7 +160,7 @@ newQApplication = do
 
 foreign import ccall destroyQApplication :: Ptr QApplication -> IO ()
 
-withQApplication :: MonadCatchIO m => (Ptr QApplication -> m a) -> m a
+withQApplication :: (MonadIO m, MonadMask m) => (Ptr QApplication -> m a) -> m a
 withQApplication = bracket (io newQApplication) (io . destroyQApplication)
 
 foreign import ccall execQApplication :: Ptr QApplication -> IO QtInt
@@ -189,7 +190,7 @@ foreign import ccall "newMainWindow" cppNewMainWindow ::
 
 foreign import ccall destroyMainWindow :: Ptr MainWindow -> IO ()
 
-withMainWindow :: MonadCatchIO m => Int -> Int -> Int -> (Ptr MainWindow -> m a) -> m a
+withMainWindow :: (MonadIO m, MonadMask m) => Int -> Int -> Int -> (Ptr MainWindow -> m a) -> m a
 withMainWindow swapInterval width height =
     bracket (io $ newMainWindow swapInterval width height) (io . destroyMainWindow)
 
@@ -617,7 +618,7 @@ foreign import ccall newQIcon :: IO (Ptr QIcon)
 
 foreign import ccall destroyQIcon :: Ptr QIcon -> IO ()
 
-withQIcon :: MonadCatchIO m => (Ptr QIcon -> m a) -> m a
+withQIcon :: (MonadIO m, MonadMask m) => (Ptr QIcon -> m a) -> m a
 withQIcon = bracket (io newQIcon) (io . destroyQIcon)
 
 addFileQIcon :: Ptr QIcon -> FilePath -> IO ()

@@ -37,7 +37,8 @@ module Utils (
     POSIXTime,
   ) where
 
-import           "MonadCatchIO-transformers" Control.Monad.CatchIO
+import           Control.Monad.Catch (MonadCatch)
+import qualified Control.Monad.Catch as Catch
 import           "mtl" Control.Monad.State hiding (forM_)
 import           "transformers" Control.Monad.Trans.Error (ErrorT(..))
 import           Control.Applicative ((<|>), Alternative(..))
@@ -278,10 +279,10 @@ acc ^^: f = \ r ->
 (>$>) :: Functor m => m a -> (a -> b) -> m b
 (>$>) = flip fmap
 
-catchSomeExceptionsErrorT :: MonadCatchIO m =>
+catchSomeExceptionsErrorT :: MonadCatch m =>
     (SomeException -> e) -> ErrorT e m a -> ErrorT e m a
 catchSomeExceptionsErrorT convert (ErrorT cmd) =
-    ErrorT $ Control.Monad.CatchIO.catch cmd (return . Left . convert)
+    ErrorT $ Catch.catch cmd (return . Left . convert)
 
 convertErrorT :: Functor m => (a -> b) -> ErrorT a m o -> ErrorT b m o
 convertErrorT f (ErrorT action) = ErrorT $

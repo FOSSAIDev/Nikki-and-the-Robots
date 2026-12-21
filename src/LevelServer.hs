@@ -1,7 +1,7 @@
 {-# language DeriveDataTypeable, ScopedTypeVariables #-}
 
 
-import Data.Aeson
+import Data.Aeson hiding (defaultOptions)
 import qualified Data.ByteString.Lazy.Char8 as BSL
 
 import Text.Logging

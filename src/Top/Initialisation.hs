@@ -4,7 +4,7 @@ module Top.Initialisation where
 
 import           Control.Exception (IOException)
 import           Control.Monad
-import           Control.Monad.CatchIO
+import           Control.Monad.Catch
 import           Data.Indexable (Indexable)
 import qualified Data.Indexable as I
 import           Data.Indexable.Range (Range, calculateRange)

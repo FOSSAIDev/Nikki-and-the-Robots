@@ -17,7 +17,7 @@ import Data.IORef
 import Data.Sequence
 
 import Control.Monad
-import Control.Monad.CatchIO
+import Control.Monad.Catch
 import Control.Monad.IO.Class
 import Control.Applicative ((<$>))
 
@@ -43,7 +43,7 @@ foreign import ccall qtUSleep :: Int -> IO ()
 newtype Timer = Timer (IORef State)
 
 -- | Run a monadic action with a 'Timer'.
-withTimer :: MonadCatchIO m => (Timer -> m a) -> m a
+withTimer :: (MonadIO m, MonadMask m) => (Timer -> m a) -> m a
 withTimer m = withTimePeriod 1 $
     (m =<< liftIO (Timer <$> (newIORef =<< mkState)))
 

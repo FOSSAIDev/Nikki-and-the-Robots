@@ -2,7 +2,7 @@ HTTP
 FindBin
 Hipmunk
 LibZip
-MonadCatchIO-transformers
+exceptions
 RSA
 crypto-pubkey-types
 StateVar

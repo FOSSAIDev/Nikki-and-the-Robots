@@ -26,7 +26,7 @@ import Text.Logging
 
 import Control.Monad.State.Strict
 import Control.Monad.CatchState
-import Control.Monad.CatchIO
+import Control.Monad.Catch
 
 import System.Info
 import System.FilePath

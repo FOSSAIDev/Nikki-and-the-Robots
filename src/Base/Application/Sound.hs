@@ -17,7 +17,7 @@ module Base.Application.Sound (
   ) where
 
 
-import Control.Monad.CatchIO
+import Control.Monad.Catch
 import Control.Monad.IO.Class
 
 import System.FilePath
