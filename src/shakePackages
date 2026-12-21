@@ -3,8 +3,6 @@ FindBin
 Hipmunk
 LibZip
 exceptions
-RSA
-crypto-pubkey-types
 StateVar
 aeson
 base

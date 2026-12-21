@@ -26,13 +26,6 @@ packages:
   original:
     hackage: bindings-libzip-1.0.1
 - completed:
-    hackage: crypto-pubkey-types-0.1.1@sha256:6959838b84c746e94762145e094badfbcb24aa6c16be964915dd91f7feb599e1,918
-    pantry-tree:
-      size: 361
-      sha256: 3d5f2b83c04d7dcff9aa4d9f3e038e71a97157ac88f5f799838c25812011b6ad
-  original:
-    hackage: crypto-pubkey-types-0.1.1
-- completed:
     hackage: FindBin-0.0.5@sha256:39f66bd56de0e476846a3510d06f99205aa791c6a485f152f66c826c5bad26a2,1057
     pantry-tree:
       size: 272
@@ -60,13 +53,6 @@ packages:
       sha256: 0577348e8896a1f098feded67403d486d016248da214761729aae21a868270ce
   original:
     hackage: network-fancy-0.2.4
-- completed:
-    hackage: RSA-1.2.1.0@sha256:89eed08b185dfb41640c7a4e3eeb68425ef069b724fe3c47ef94b57a4dfdf027,2433
-    pantry-tree:
-      size: 255
-      sha256: 5c303451b61ff6360ca25c07f1e9ccf2bca9a674d431c014ea52376f3f6e3bea
-  original:
-    hackage: RSA-1.2.1.0
 - completed:
     hackage: stickyKeysHotKey-0.1.0.2@sha256:cf8941fa8741d993b906772864aa2be076a8c0d8808cbc6d7855dec1347668f4,866
     pantry-tree:
