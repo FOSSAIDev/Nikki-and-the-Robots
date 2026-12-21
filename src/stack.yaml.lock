@@ -47,6 +47,13 @@ packages:
   original:
     hackage: HTTP-4000.4.1
 - completed:
+    hackage: integer-logarithms-1.0.3.1@sha256:0595a16d458c9c5caa425dc8ebbeb5d9adffb0c8daf4720c1d93dfcfc31dd690,3295
+    pantry-tree:
+      size: 865
+      sha256: fbb007f314c82d96a33dda0dfb2c3fb010347809942feb08b26f47acdefcf256
+  original:
+    hackage: integer-logarithms-1.0.3.1
+- completed:
     hackage: LibZip-1.0.1@sha256:a30ba8478aeead7458accfedb3cb710e9774195640d9a4d684951e7676f5854b,1349
     pantry-tree:
       size: 698
@@ -61,12 +68,33 @@ packages:
   original:
     hackage: network-fancy-0.2.4
 - completed:
+    hackage: primitive-0.6.4.0@sha256:5b6a2c3cc70a35aabd4565fcb9bb1dd78fe2814a36e62428a9a1aae8c32441a1,2079
+    pantry-tree:
+      size: 1517
+      sha256: 5d5e591311664886e88ade3da6880c32adf0d1fe80c55f40a3c93bb91df8fdeb
+  original:
+    hackage: primitive-0.6.4.0
+- completed:
+    hackage: scientific-0.3.4.15@sha256:a9b5648cb1216fcf44d30d0d0727c4b6f079f552ba844d694694809a091db2df,4917
+    pantry-tree:
+      size: 656
+      sha256: 639fabaff62b73d4e734bd2ee0ce475d84a80e36934751d6c1167d5b6f47cc51
+  original:
+    hackage: scientific-0.3.4.15
+- completed:
     hackage: stickyKeysHotKey-0.1.0.2@sha256:cf8941fa8741d993b906772864aa2be076a8c0d8808cbc6d7855dec1347668f4,866
     pantry-tree:
       size: 290
       sha256: 7bb164ffee5ab4da22dacf906664e17aa4a304f7ae946e5bd20cc44c1404c360
   original:
     hackage: stickyKeysHotKey-0.1.0.2
+- completed:
+    hackage: vector-0.12.3.1@sha256:d5ea5673715c34527af5116c6845bbeb3ce29888962b548424f6a7d5e6c42063,8219
+    pantry-tree:
+      size: 3842
+      sha256: d4d13dff1206363bb4b0f7bfac085a5ac1d75b6094d6945ae3d0dbbff042bafd
+  original:
+    hackage: vector-0.12.3.1
 - completed:
     name: sfml-audio
     version: 0.7.1.1816

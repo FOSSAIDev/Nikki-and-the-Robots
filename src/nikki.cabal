@@ -63,7 +63,7 @@ executable nikki
     , transformers
     , uniplate >=1.6
     , utf8-string
-    , vector >=0.10 && <0.12
+    , vector >=0.12 && <0.13
   if flag(devel)
     ghc-options: -O0
   else
@@ -303,7 +303,7 @@ test-suite slow
     , transformers
     , uniplate >=1.6
     , utf8-string
-    , vector >=0.10 && <0.12
+    , vector >=0.12 && <0.13
   if os(linux)
     extra-lib-dirs:
         cpp/dist
@@ -551,7 +551,7 @@ test-suite spec
     , transformers
     , uniplate >=1.6
     , utf8-string
-    , vector >=0.10 && <0.12
+    , vector >=0.12 && <0.13
   if os(linux)
     extra-lib-dirs:
         cpp/dist

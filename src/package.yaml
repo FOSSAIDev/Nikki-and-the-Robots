@@ -51,7 +51,7 @@ dependencies:
 - transformers
 - uniplate >=1.6
 - utf8-string
-- vector >=0.10 && <0.12
+- vector >=0.12 && <0.13
 executables:
   nikki:
     main: Main.hs

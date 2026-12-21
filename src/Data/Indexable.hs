@@ -53,7 +53,7 @@ import           Data.Foldable (toList)
 import           Data.Initial
 import qualified Data.List as List
 import           Data.Maybe
-import           Data.Vector as Vector
+import           Data.Vector as Vector hiding (uncons)
 import           Prelude hiding ((++), filter, reverse, elem, maximum, zip, zipWith, null, length, head, tail, concatMap)
 import           Safe
 
