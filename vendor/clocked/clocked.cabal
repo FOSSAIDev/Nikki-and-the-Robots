@@ -51,13 +51,4 @@ Library
 
     extra-libraries:
         stdc++
-    if os(linux)
-        PkgConfig-Depends:
-            Qt6Core
-    if os(mingw32)
-        extra-libraries:
-            QtCore4
-    if os(darwin)
-        frameworks:
-            QtCore
 

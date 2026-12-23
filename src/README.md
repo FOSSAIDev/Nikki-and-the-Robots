@@ -66,8 +66,9 @@ for example `BUILD_JOBS=2 ./build-qtwrapper.sh`.
 
 Exception handling uses the `exceptions` package instead of the deprecated
 `MonadCatchIO-transformers` package. HTTP 4000.4.1 and vector 0.12.3.1 replace
-the original pinned versions. The vendored `clocked` 0.4.1.4 package updates
-its Linux pkg-config dependency from Qt4's `QtCore` to Qt6's `Qt6Core`. Further
+the original pinned versions. The vendored `clocked` 0.4.1.4 package uses
+`std::this_thread::sleep_for` instead of depending on QtCore (which also avoids
+missing `Qt6Core.pc` on Qt 6.2 systems such as Ubuntu 22.04). Further
 dependency modernization is still needed.
 
 ## Feedback

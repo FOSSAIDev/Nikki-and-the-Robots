@@ -1,22 +1,10 @@
 
 
-#include <QtCore/QThread>
-#include <QtCore/QtDebug>
-
-
-class MyThread : public QThread {
-
-public:
-    void myUSleep(int microSeconds);
-
-};
-
-void MyThread::myUSleep(int microSeconds) {
-    QThread::usleep(microSeconds);
-};
-
-MyThread* myThread = new MyThread();
+#include <chrono>
+#include <thread>
 
 extern "C" void qtUSleep(int microSeconds) {
-    myThread->myUSleep(microSeconds);
-};
+    if (microSeconds > 0) {
+        std::this_thread::sleep_for(std::chrono::microseconds(microSeconds));
+    }
+}
