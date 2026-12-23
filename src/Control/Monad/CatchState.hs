@@ -54,6 +54,11 @@ instance MonadMask m => MonadMask (CatchState state m) where
     uninterruptibleMask f = CatchState $ \ mvar ->
         Catch.uninterruptibleMask $ \ unmasked ->
             innerAction (f (liftUnmasked unmasked)) mvar
+    generalBracket acquire release use = CatchState $ \ mvar ->
+        Catch.generalBracket
+            (innerAction acquire mvar)
+            (\ resource exitCase -> innerAction (release resource exitCase) mvar)
+            (\ resource -> innerAction (use resource) mvar)
 
 -- | Lifts the restore function supplied by 'mask' to 'CatchState'.
 liftUnmasked :: (forall a. m a -> m a)
