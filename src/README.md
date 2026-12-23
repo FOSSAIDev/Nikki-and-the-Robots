@@ -15,16 +15,35 @@ sudo apt-get install \
 ```
 
 The project currently uses Stackage LTS 7.0 and GHC 8.0.1 as an intermediate
-modernization step. Install Stack 2.7.5 locally; newer Stack releases reject
-the old Cabal version:
+modernization step. Install Stack 2.15.7 locally (the last release supporting
+Cabal 1.24 / GHC 8.0.1; Stack 3.x requires GHC 8.4+):
 
 ```bash
 mkdir -p "$HOME/.local/bin"
 curl -fL --retry 2 \
-  https://github.com/commercialhaskell/stack/releases/download/v2.7.5/stack-2.7.5-linux-x86_64-bin \
+  https://github.com/commercialhaskell/stack/releases/download/v2.15.7/stack-2.15.7-linux-x86_64-bin \
   -o "$HOME/.local/bin/stack"
 chmod +x "$HOME/.local/bin/stack"
 export PATH="$HOME/.local/bin:$PATH"
+```
+
+Because Stack 2.15.7 predates the 2025-07-24 Hackage root key rotation, add the
+current official Hackage Security root keys (from `haskell-infra/hackage-root-keys`)
+to `$HOME/.stack/config.yaml`:
+
+```yaml
+package-index:
+  download-prefix: https://hackage.haskell.org/
+  hackage-security:
+    keyids:
+    - 0a5c7ea47cd1b15f01f5f51a33adda7e655bc0f0b0615baa8e271f4c3351e21d
+    - 1ea9ba32c526d1cc91ab5e5bd364ec5e9e8cb67179a471872f6e26f0ae773d42
+    - 51f0161b906011b52c6613376b1ae937670da69322113a246a09f807c62f6921
+    - c7de58fc6a224b92b5b513f26fbb8b370f2d97c7cfe0075a951314a55734be93
+    - d26e46f3b631aae1433b89379a6c68bd417eb5d1c408f0643dcc07757fece522
+    - fe331502606802feac15e514d9b9ea83fee8b6ffef71335479a2e68d84adc6b0
+    key-threshold: 3
+    ignore-expiry: true
 ```
 
 Then build the C++ wrapper and the Haskell executable:
