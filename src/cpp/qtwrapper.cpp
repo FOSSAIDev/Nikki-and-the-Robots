@@ -67,7 +67,16 @@ extern "C" int execQApplication(QApplication* ptr) {
 }
 
 extern "C" void quitQApplication() {
-    emit qApp->quit();
+    if (qApp != nullptr) {
+        // In Qt6, QCoreApplication::quit() asks top-level windows to close,
+        // which MainWindow::closeEvent() ignores. Queue exit(0) on the GUI
+        // thread instead so it is thread-safe and actually terminates exec().
+        QMetaObject::invokeMethod(
+            qApp,
+            []() { QCoreApplication::exit(0); },
+            Qt::QueuedConnection
+        );
+    }
 };
 
 extern "C" void processEventsQApplication() {
