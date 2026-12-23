@@ -11,10 +11,11 @@ source-dirs:
 - '..'
 extra-libraries:
 - qtwrapper
-- Qt5OpenGL
-- Qt5Widgets
-- Qt5Gui
-- Qt5Core
+- Qt6OpenGLWidgets
+- Qt6OpenGL
+- Qt6Widgets
+- Qt6Gui
+- Qt6Core
 dependencies:
 - base >=4 && <5
 - binary

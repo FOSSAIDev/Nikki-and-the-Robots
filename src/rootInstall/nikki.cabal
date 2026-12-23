@@ -156,7 +156,7 @@ Executable nikki
 
     if os(linux)
         extra-libraries:
-            qtwrapper, Qt5OpenGL, Qt5Widgets, Qt5Gui, Qt5Core
+            qtwrapper, Qt6OpenGLWidgets, Qt6OpenGL, Qt6Widgets, Qt6Gui, Qt6Core
         extra-lib-dirs:
             ../cpp/dist
 
@@ -179,4 +179,4 @@ Executable nikki
         extra-lib-dirs:
             cpp/dist/
         frameworks:
-            Qt5OpenGL, Qt5Widgets, Qt5Gui, Qt5Core
+            Qt6OpenGLWidgets, Qt6OpenGL, Qt6Widgets, Qt6Gui, Qt6Core

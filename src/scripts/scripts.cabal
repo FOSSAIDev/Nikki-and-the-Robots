@@ -25,10 +25,11 @@ executable writeEmptyTemplateLevel
       ../cpp/dist
   extra-libraries:
       qtwrapper
-      Qt5OpenGL
-      Qt5Widgets
-      Qt5Gui
-      Qt5Core
+      Qt6OpenGLWidgets
+      Qt6OpenGL
+      Qt6Widgets
+      Qt6Gui
+      Qt6Core
   build-depends:
       FindBin
     , HTTP >=4000.4 && <4001

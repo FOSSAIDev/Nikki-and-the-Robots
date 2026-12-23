@@ -53,7 +53,7 @@ Library
         stdc++
     if os(linux)
         PkgConfig-Depends:
-            Qt5Core
+            Qt6Core
     if os(mingw32)
         extra-libraries:
             QtCore4

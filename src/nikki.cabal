@@ -76,10 +76,11 @@ executable nikki
         cpp/dist
     extra-libraries:
         qtwrapper
-        Qt5OpenGL
-        Qt5Widgets
-        Qt5Gui
-        Qt5Core
+        Qt6OpenGLWidgets
+        Qt6OpenGL
+        Qt6Widgets
+        Qt6Gui
+        Qt6Core
   if os(windows)
     ghc-options: -pgma gcc -pgmc gcc -pgml gcc -pgmwindres windres
     extra-lib-dirs:
@@ -309,10 +310,11 @@ test-suite slow
         cpp/dist
     extra-libraries:
         qtwrapper
-        Qt5OpenGL
-        Qt5Widgets
-        Qt5Gui
-        Qt5Core
+        Qt6OpenGLWidgets
+        Qt6OpenGL
+        Qt6Widgets
+        Qt6Gui
+        Qt6Core
   if os(windows)
     ghc-options: -pgma gcc -pgmc gcc -pgml gcc -pgmwindres windres
     extra-lib-dirs:
@@ -557,10 +559,11 @@ test-suite spec
         cpp/dist
     extra-libraries:
         qtwrapper
-        Qt5OpenGL
-        Qt5Widgets
-        Qt5Gui
-        Qt5Core
+        Qt6OpenGLWidgets
+        Qt6OpenGL
+        Qt6Widgets
+        Qt6Gui
+        Qt6Core
   if os(windows)
     ghc-options: -pgma gcc -pgmc gcc -pgml gcc -pgmwindres windres
     extra-lib-dirs:

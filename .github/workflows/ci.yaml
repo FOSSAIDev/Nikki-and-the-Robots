@@ -24,7 +24,7 @@ jobs:
           sudo apt-get install --yes \
             ca-certificates curl cmake g++ pkg-config libtinfo5 \
             libzip-dev libopenal-dev libsndfile1-dev \
-            qtbase5-dev libqt5opengl5-dev
+            qt6-base-dev
 
       - name: Install Stack 2.7.5
         run: |
@@ -33,7 +33,7 @@ jobs:
             -o /tmp/stack-2.7.5
           sudo install -m 755 /tmp/stack-2.7.5 /usr/local/bin/stack
 
-      - name: Build the Qt5 wrapper
+      - name: Build the Qt6 wrapper
         run: |
           cd src
           ./build-qtwrapper.sh

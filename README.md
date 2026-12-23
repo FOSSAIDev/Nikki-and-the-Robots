@@ -10,6 +10,6 @@ LICENSE), except the directories "data" and "levels". They contain their own
 licensing documentation.
 
 How to compile is described in src/README. On modern Linux systems the game
-uses a Qt5 graphical wrapper.
+uses a Qt6 graphical wrapper.
 
 Contact: SoenkeHahn@gmail.com

@@ -153,7 +153,7 @@ extern "C" bool directRenderingMainWindow(MainWindow* ptr) {
 };
 
 extern "C" int paintEngineTypeMainWindow(MainWindow* self) {
-    // QWidget::paintEngine() is not usable on Qt5 widgets and can return
+    // QWidget::paintEngine() is not usable on Qt5/Qt6 widgets and can return
     // nullptr. The Haskell code only logs this value, so report the context
     // type directly instead of dereferencing a paint engine.
     if (self->glContext != 0)
