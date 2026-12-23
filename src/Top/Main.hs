@@ -26,7 +26,7 @@ import Data.Typeable
 import Text.Logging
 
 import Control.Concurrent
-import Control.Monad.Error
+import Control.Monad.Except
 import Control.Exception
 
 import System.FilePath

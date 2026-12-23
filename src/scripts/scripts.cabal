@@ -1,8 +1,10 @@
--- This file has been generated from package.yaml by hpack version 0.20.0.
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 --
--- hash: 2d86b3bdc8a445923ea68b8e10ca6853f534553dc645d8d918fc09bde30d012e
+-- hash: "'\246\&9\130\204\227r\174\\u3$@3\182\STX\DEL\DC4\198WB\231\148\174\NUL^\210X\251@5\GS"
 
 name:           scripts
 version:        0.1
@@ -13,7 +15,6 @@ author:         Sönke Hahn
 maintainer:     shahn@joyridelabs.de
 license:        LGPL-3
 build-type:     Simple
-cabal-version:  >= 1.10
 
 executable writeEmptyTemplateLevel
   main-is: writeEmptyTemplateLevel.hs
@@ -32,14 +33,13 @@ executable writeEmptyTemplateLevel
       Qt6Core
   build-depends:
       FindBin
-    , HTTP >=4000.4 && <4001
+    , HTTP >=4000.4
     , Hipmunk >=5.2.0.2
     , LibZip >=0.2.0.1
-    , exceptions
     , StateVar
     , aeson
     , attoparsec
-    , base >=4 && <5
+    , base ==4.*
     , bifunctors
     , binary
     , binary-communicator
@@ -52,15 +52,19 @@ executable writeEmptyTemplateLevel
     , deepseq
     , directory
     , email-validate
+    , exceptions
     , filepath
     , hashable
     , mtl >=2
     , network
+    , network-uri
     , parsec ==3.*
     , process
     , random
     , safe
     , sfml-audio
+    , stickyKeysHotKey
+    , stm
     , strict
     , string-conversions
     , syb
@@ -73,7 +77,6 @@ executable writeEmptyTemplateLevel
     , utf8-string
     , vector
   other-modules:
-      Nothing
       Base
       Base.Animation
       Base.Application
@@ -134,7 +137,6 @@ executable writeEmptyTemplateLevel
       Data.Initial
       Data.SelectTree
       Data.StrictList
-      Distribution.Setup.Darwin
       Editor.Menu
       Editor.Pickle
       Editor.Pickle.LevelFile
@@ -160,16 +162,13 @@ executable writeEmptyTemplateLevel
       Graphics.Qt.Types
       Legacy.Old1
       Legacy.Old2
-      LevelServer
       LevelServer.Client
       LevelServer.Configuration
       LevelServer.SendMail
       LevelServer.Types
-      Main
       Network.Client
       Network.Client.Exceptions
       Network.Download
-      Network.Server
       Object
       Object.Contacts
       Object.Types
@@ -180,12 +179,10 @@ executable writeEmptyTemplateLevel
       Physics.Chipmunk.Types
       Profiling.FPS
       Profiling.Physics
-      Setup
       Sorts.Background
       Sorts.Battery
       Sorts.Box
       Sorts.DeathStones
-      Sorts.DebugObject
       Sorts.FallingTiles
       Sorts.Grids
       Sorts.LowerLimit
@@ -230,5 +227,4 @@ executable writeEmptyTemplateLevel
       Utils
       Utils.Scripting
       Version
-      Paths_scripts
   default-language: Haskell2010

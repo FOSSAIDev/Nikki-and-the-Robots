@@ -1,4 +1,4 @@
-resolver: lts-7.0
+resolver: lts-25.2
 flags:
   nikki:
     devel: true
@@ -6,20 +6,11 @@ packages:
   - ./.
   - scripts
   - level-server
-extra-deps:
-  - binary-0.7.6.1
-  - binary-communicator-1.0.2.2
-  - bindings-libzip-1.0.1
+  - ../vendor/binary-communicator
   - ../vendor/clocked
-  - FindBin-0.0.5
-  - Hipmunk-5.2.0.17
-  - HTTP-4000.4.1
-  - integer-logarithms-1.0.3.1
-  - LibZip-1.0.1
-  - network-fancy-0.2.4
-  - primitive-0.6.4.0
-  - scientific-0.3.4.15
-  - stickyKeysHotKey-0.1.0.2
-  - vector-0.12.3.1
-  - git: https://github.com/nikki-and-the-robots/sfml-audio
-    commit: 499eaf9b6f6a964a611bbd5693dc744295db9147
+  - ../vendor/Hipmunk
+  - ../vendor/LibZip
+  - ../vendor/network-fancy
+  - ../vendor/sfml-audio
+  - ../vendor/stickyKeysHotKey
+extra-deps: []

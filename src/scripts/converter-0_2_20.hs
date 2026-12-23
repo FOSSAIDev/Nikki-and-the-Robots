@@ -1,4 +1,4 @@
-{-# language Ã¶ MultiParamTypeClasses, DeriveDataTypeable #-}
+{-# language MultiParamTypeClasses, DeriveDataTypeable #-}
 
 
 import Safe

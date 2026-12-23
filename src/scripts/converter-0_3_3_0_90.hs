@@ -10,7 +10,7 @@ import Data.Maybe
 import Control.Applicative
 import Control.Monad.IO.Class
 import Control.Monad.Reader
-import Control.Monad.Error
+import Control.Monad.Except
 
 import System.IO
 import System.Console.CmdArgs
@@ -44,7 +44,7 @@ main = withQApplication $ \ qApp -> do
         fs <- files <$> cmdArgs sample
         forM_ fs $ \ file -> do
             putStrLn ("loading " ++ file)
-            loaded <- runErrorT $ loadByFilePath (leafs sortTree) file
+            loaded <- runExceptT $ loadByFilePath (leafs sortTree) file
             case loaded of
                 Right (DiskLevel grounds Nothing) -> do
                     meta <- loadMetaData file

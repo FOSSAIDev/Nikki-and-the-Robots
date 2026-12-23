@@ -15,8 +15,7 @@ import Safe
 import Data.Convertable
 
 import Control.Monad
-import Control.Monad.Error
-import Control.Monad.Trans.Error (ErrorList(..))
+import Control.Monad.Except
 
 import qualified System.IO as IO
 import System.Directory
@@ -48,7 +47,7 @@ writeFile :: FilePath -> FileFormat -> IO ()
 writeFile = IO.writeFile
 
 
-parseSaved :: FilePath -> ErrorT [Prose] IO SaveType
+parseSaved :: FilePath -> ExceptT [Prose] IO SaveType
 parseSaved file = io (readFile file :: IO FileFormat) >>= parse file
 
 writeSaved :: FilePath -> SaveType -> IO ()
@@ -57,7 +56,7 @@ writeSaved file level = writeFile file (saveToFile level :: FileFormat)
 
 -- * parsing
 
-parse :: FilePath -> FileFormat -> ErrorT [Prose] IO SaveType
+parse :: FilePath -> FileFormat -> ExceptT [Prose] IO SaveType
 parse _ (readMay -> Just x :: Maybe SaveType) = return x
 parse _ (readMay -> Just x :: Maybe Old2.SaveType) = return $ convert x
 parse _ (readMay -> Just x :: Maybe Old1.SaveType) =
@@ -68,17 +67,14 @@ parse path _ =
 
 -- * loading
 
-instance ErrorList Prose where
-    listMsg = error "Editor.Pickle.listMsg"
-
 loadByFilePath :: [Sort_] -> FilePath
-    -> ErrorT [Prose] IO DiskLevel
+    -> ExceptT [Prose] IO DiskLevel
 loadByFilePath allSorts path = do
     exists <- io $ doesFileExist path
     when (not exists) $
         throwError (p "file not found:" : pv path : [])
     x <- parseSaved path
-    ErrorT $ return $ unpickle allSorts x
+    ExceptT $ return $ unpickle allSorts x
 
 
 -- * saving

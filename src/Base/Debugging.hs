@@ -13,6 +13,8 @@ module Base.Debugging (
   ) where
 
 
+import Prelude hiding ((<>))
+
 import Data.Initial
 import Data.IORef
 import Data.Abelian

@@ -12,13 +12,14 @@ module Network.Client where
 
 import           Control.DeepSeq
 import           Control.Exception
-import           Control.Monad.Trans.Error
+import           Control.Monad.Trans.Except
 import           Data.Binary
 import           Data.BinaryCom
 import           Data.Typeable
 import           Data.Version
-import           Network
-import           System.Timeout
+import           Network.Socket hiding (Debug)
+import           System.IO (IOMode(ReadWriteMode))
+import           System.Timeout (timeout)
 import           Text.Logging
 
 -- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1!!!11!!!
@@ -32,21 +33,34 @@ class (Binary p, NFData p) => Protocol p where
     -- | useful for anonymized logging
     showAnonymized :: p -> String
 
-instance Binary Version where
-    put (Version a b) = putWord8 143 >> put a >> put b
+-- | Keep the original wire format while avoiding a duplicate 'Binary Version'
+-- instance in binary >= 0.8.
+newtype ProtocolVersion = ProtocolVersion Version
+  deriving (Show, Eq, Ord)
+
+instance NFData ProtocolVersion where
+    rnf (ProtocolVersion version) = rnf version
+
+instance Binary ProtocolVersion where
+    put (ProtocolVersion (Version a b)) = putWord8 143 >> put a >> put b
     get = do
         143 <- getWord8
-        Version <$> get <*> get
+        a <- get
+        b <- get
+        return $ ProtocolVersion $ Version a b
 
 
 -- | Can throw IOException and ErrorCall
 askServer :: forall a b . (Protocol a, Protocol b, Show a, Show b) =>
-    String -> PortNumber -> a -> ErrorT String IO b
-askServer host port msg = ErrorT $ do
-    h <- connectTo host (PortNumber port)
+    String -> PortNumber -> a -> ExceptT String IO b
+askServer host port msg = ExceptT $ do
+    addr : _ <- getAddrInfo (Just defaultHints { addrSocketType = Stream }) (Just host) (Just (show port))
+    h <- bracketOnError (openSocket addr) close $ \ sock -> do
+        connect sock (addrAddress addr)
+        socketToHandle sock ReadWriteMode
     bc <- binaryCom h
     flushAfter bc $ \ bc -> do
-        send bc $ protocolVersion msg
+        send bc $ ProtocolVersion $ protocolVersion msg
         send bc msg
     logg Debug ("sent: " ++ show msg ++ " on port " ++ show port)
     answer <- deepseqIOId =<< receiveTO bc

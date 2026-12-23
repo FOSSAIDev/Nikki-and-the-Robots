@@ -40,4 +40,5 @@ Executable level-server
         vector >= 0.9,
         string-conversions,
         network,
-        network-uri
+        network-uri,
+        stm

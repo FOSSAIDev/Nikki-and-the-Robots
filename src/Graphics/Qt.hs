@@ -23,7 +23,9 @@ import Data.Set
 
 import Control.Monad.Catch
 import Control.Monad.IO.Class (MonadIO)
-import Control.Concurrent
+import Control.Concurrent (forkOS, threadDelay)
+import Control.Concurrent.STM (atomically)
+import Control.Concurrent.STM.TChan (TChan, newTChanIO, readTChan, tryReadTChan, writeTChan)
 
 import Graphics.Qt.Types
 import Graphics.Qt.Colors
@@ -108,41 +110,37 @@ clearScreen ptr color = do
 
 -- * Key Polling
 
-newtype KeyPoller = KeyPoller (Chan QtEvent)
+newtype KeyPoller = KeyPoller (TChan QtEvent)
 
 newKeyPoller :: Ptr MainWindow -> [Key] -> IO KeyPoller
 newKeyPoller widget signals = do
-    chan <- newChan
-    setKeyCallbackMainWindow widget (writeChan chan)
+    chan <- newTChanIO
+    setKeyCallbackMainWindow widget $ \ event -> atomically $ writeTChan chan event
     sendInitialSignals chan signals
     return $ KeyPoller chan
 
 pollEvents :: KeyPoller -> IO [QtEvent]
-pollEvents (KeyPoller chan) =
-    inner
+pollEvents (KeyPoller chan) = inner
   where
     inner = do
-        empty <- isEmptyChan chan
-        if empty then
-            return []
-          else do
-            a <- readChan chan
-            r <- inner
-            return (a : r)
+        event <- atomically $ tryReadTChan chan
+        case event of
+            Nothing -> return []
+            Just a -> (a :) <$> inner
 
 waitForEvent :: KeyPoller -> IO QtEvent
-waitForEvent (KeyPoller c) = readChan c
+waitForEvent (KeyPoller c) = atomically $ readTChan c
 
 -- | This is for development
-sendInitialSignals :: Chan QtEvent -> [Key] -> IO ()
+sendInitialSignals :: TChan QtEvent -> [Key] -> IO ()
 sendInitialSignals c signals = ignore $ forkOS $ do
     threadDelay (5 * 10 ^ (6 :: Int))
     mapM_ worker signals
   where
     worker k = do
         threadDelay $ round ((0.8 :: Double) * 10 ^ (6 :: Int))
-        writeChan c (KeyPress k (text k) empty)
-        writeChan c (KeyRelease k (text k) empty)
+        atomically $ writeTChan c (KeyPress k (text k) empty)
+        atomically $ writeTChan c (KeyRelease k (text k) empty)
     text K0 = "0"
     text K5 = "5"
     text Dot = "."

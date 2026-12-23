@@ -1,6 +1,6 @@
 -- | Saves the version
 
-module Version where
+module FakeFutureVersion where
 
 
 import Data.Version
