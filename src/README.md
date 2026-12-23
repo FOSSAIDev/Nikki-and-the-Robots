@@ -11,7 +11,7 @@ Debian-based system, install the native dependencies first:
 sudo apt-get install \
   ca-certificates curl cmake g++ pkg-config libtinfo5 \
   libzip-dev libopenal-dev libsndfile1-dev \
-  qt6-base-dev
+  qt6-base-dev libgl-dev
 ```
 
 The project currently uses Stackage LTS 7.0 and GHC 8.0.1 as an intermediate
