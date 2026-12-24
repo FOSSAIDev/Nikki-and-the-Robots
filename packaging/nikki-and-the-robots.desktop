@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nikki and the Robots
+Comment=2D puzzle-platformer featuring Nikki and remotely controlled robots
+Exec=nikki
+Icon=nikki-and-the-robots
+Categories=Game;LogicGame;
+Terminal=false

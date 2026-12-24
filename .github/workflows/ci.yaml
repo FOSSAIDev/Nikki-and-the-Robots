@@ -25,7 +25,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes \
-            ca-certificates curl cmake g++ pkg-config \
+            ca-certificates curl cmake g++ pkg-config file \
             libopenal-dev libsndfile1-dev \
             qt6-base-dev libgl-dev
 
@@ -86,12 +86,32 @@ jobs:
           fi
           rm -rf /tmp/nikki-bundle-test /tmp/nikki-smoke.out
 
-      - name: Upload Linux bundle artifact
+      - name: Build and smoke-test Linux AppImage
+        run: |
+          set -euo pipefail
+          BIN="$(cd src && stack path --local-install-root)/bin/nikki"
+          ./packaging/build-appimage.sh "$BIN" dist
+
+          set +e
+          APPIMAGE_EXTRACT_AND_RUN=1 QT_QPA_PLATFORM=offscreen ALSOFT_DRIVERS=null \
+            timeout 6 "./dist/Nikki_and_the_Robots-x86_64.AppImage" > /tmp/nikki-appimage-smoke.out 2>&1
+          RC=$?
+          set -e
+          cat /tmp/nikki-appimage-smoke.out
+          rm -f /tmp/nikki-appimage-smoke.out
+          if [ "$RC" -ne 124 ]; then
+            echo "AppImage smoke test failed with exit code $RC (expected 124)"
+            exit 1
+          fi
+
+      - name: Upload Linux bundle artifacts
         if: github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
           name: nikki-and-the-robots-linux-x86_64
-          path: dist/nikki-and-the-robots-linux-x86_64.tar.gz
+          path: |
+            dist/nikki-and-the-robots-linux-x86_64.tar.gz
+            dist/Nikki_and_the_Robots-x86_64.AppImage
 
   release:
     name: publish GitHub release
@@ -101,7 +121,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download Linux bundle artifact
+      - name: Download Linux bundle artifacts
         uses: actions/download-artifact@v4
         with:
           name: nikki-and-the-robots-linux-x86_64
@@ -110,5 +130,7 @@ jobs:
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/nikki-and-the-robots-linux-x86_64.tar.gz
+          files: |
+            dist/nikki-and-the-robots-linux-x86_64.tar.gz
+            dist/Nikki_and_the_Robots-x86_64.AppImage
           generate_release_notes: true
