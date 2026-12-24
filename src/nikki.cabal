@@ -4,7 +4,7 @@ cabal-version: 1.12
 --
 -- see: https://github.com/sol/hpack
 --
--- hash: "\194\ENQ\247l\207<y\241\128\232\200\157\168\223/\228\218\249\200\170\&0*\SUB1\186k\144\208\233?\NAK7"
+-- hash: "I\150\201\243\CAN\187}\DC2\178Y\150\&2.\197\133s\140\160\195\217\211\130\195]Lw\138>\167\&0\194\ETX"
 
 name:           nikki
 version:        1.1.1
@@ -26,9 +26,7 @@ executable nikki
   ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
-    , HTTP >=4000.4
     , Hipmunk >=5.2.0.6
-    , LibZip >=0.2.0.4
     , StateVar
     , aeson
     , base ==4.*
@@ -46,6 +44,9 @@ executable nikki
     , exceptions
     , filepath
     , hashable
+    , http-client
+    , http-client-tls
+    , http-types
     , mtl >=2
     , network >=2.6
     , network-uri
@@ -66,6 +67,7 @@ executable nikki
     , uniplate >=1.6
     , utf8-string
     , vector >=0.12
+    , zip-archive
   other-modules:
       Base
       Base.Animation
@@ -262,9 +264,7 @@ test-suite slow
   ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
-    , HTTP >=4000.4
     , Hipmunk >=5.2.0.6
-    , LibZip >=0.2.0.4
     , QuickCheck
     , StateVar
     , aeson
@@ -283,6 +283,9 @@ test-suite slow
     , exceptions
     , filepath
     , hashable
+    , http-client
+    , http-client-tls
+    , http-types
     , mtl >=2
     , network >=2.6
     , network-uri
@@ -303,6 +306,7 @@ test-suite slow
     , uniplate >=1.6
     , utf8-string
     , vector >=0.12
+    , zip-archive
   other-modules:
       Data.Indexable.Tests
       Graphics.Qt.Events.Tests
@@ -502,9 +506,7 @@ test-suite spec
   ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
-    , HTTP >=4000.4
     , Hipmunk >=5.2.0.6
-    , LibZip >=0.2.0.4
     , QuickCheck
     , StateVar
     , aeson
@@ -524,6 +526,9 @@ test-suite spec
     , filepath
     , hashable
     , hspec
+    , http-client
+    , http-client-tls
+    , http-types
     , mtl >=2
     , network >=2.6
     , network-uri
@@ -544,6 +549,7 @@ test-suite spec
     , uniplate >=1.6
     , utf8-string
     , vector >=0.12
+    , zip-archive
   other-modules:
       Data.Indexable.Tests
       Graphics.Qt.Events.Tests

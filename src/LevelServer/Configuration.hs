@@ -9,6 +9,16 @@ import Network.Client
 import LevelServer.Types
 
 
+communityLevelsRepoUrl :: String
+communityLevelsRepoUrl = "https://github.com/FOSSAIDev/nikki-levels"
+
+communityLevelsArchiveUrl :: String
+communityLevelsArchiveUrl =
+    communityLevelsRepoUrl ++ "/archive/refs/heads/master.zip"
+
+communityLevelsArchiveDir :: String
+communityLevelsArchiveDir = "community-levels"
+
 levelServerHost :: String
 levelServerHost = "joyridelabs.de"
 
