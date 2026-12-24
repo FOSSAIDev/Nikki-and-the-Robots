@@ -4,7 +4,7 @@ cabal-version: 1.12
 --
 -- see: https://github.com/sol/hpack
 --
--- hash: "I\150\201\243\CAN\187}\DC2\178Y\150\&2.\197\133s\140\160\195\217\211\130\195]Lw\138>\167\&0\194\ETX"
+-- hash: "!j\199\150\RSNL\168n7J?\180\249\243f&eo\211\241\128\145U\DELV\DC1\146=\154\239\151"
 
 name:           nikki
 version:        1.1.1
@@ -23,7 +23,7 @@ executable nikki
   main-is: Main.hs
   hs-source-dirs:
       ./.
-  ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
+  ghc-options: -Wall -Werror=missing-methods -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
     , Hipmunk >=5.2.0.6
@@ -261,7 +261,7 @@ test-suite slow
   hs-source-dirs:
       test
       ./.
-  ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
+  ghc-options: -Wall -Werror=missing-methods -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
     , Hipmunk >=5.2.0.6
@@ -503,7 +503,7 @@ test-suite spec
   hs-source-dirs:
       test
       ./.
-  ghc-options: -Wall -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
+  ghc-options: -Wall -Werror=missing-methods -fno-warn-incomplete-patterns -fno-warn-missing-signatures -fno-warn-name-shadowing -fno-warn-unused-binds -threaded
   build-depends:
       FindBin >=0.0.5
     , Hipmunk >=5.2.0.6

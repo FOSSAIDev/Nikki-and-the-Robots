@@ -6,6 +6,7 @@ maintainer: soenkehahn@gmail.com
 license: LGPL-3
 ghc-options:
 - -Wall
+- -Werror=missing-methods
 - -fno-warn-incomplete-patterns
 - -fno-warn-missing-signatures
 - -fno-warn-name-shadowing

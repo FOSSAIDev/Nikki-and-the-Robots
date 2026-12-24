@@ -88,7 +88,7 @@ templateLevelsDir = "templateLevels"
 -- * urls
 
 editorTutorialUrl :: String
-editorTutorialUrl = "http://tinyurl.com/natr-tutorial"
+editorTutorialUrl = "https://docs.google.com/document/d/1RpSdwKbHpHzxI5eNPKFrY0qWV8Scg2-2n1OyUeN1hz4/pub"
 
 
 -- * misc

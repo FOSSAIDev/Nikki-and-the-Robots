@@ -269,7 +269,7 @@ defaultConfiguration showDevelopmentOptions SavedConfiguration_3{..} =
     &= versionArg [explicit, name "v", name "version"]
     &= details (
         "Nikki and the Robots is a 2D platformer from Joyride Laboratories." :
-        "http://www.joyridelabs.de/" :
+        "https://github.com/FOSSAIDev/Nikki-and-the-Robots" :
         [])
   where
     devOption :: Data val => val -> val

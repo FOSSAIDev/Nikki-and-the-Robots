@@ -9,7 +9,6 @@ packages:
   - ../vendor/binary-communicator
   - ../vendor/clocked
   - ../vendor/Hipmunk
-  - ../vendor/LibZip
   - ../vendor/network-fancy
   - ../vendor/sfml-audio
   - ../vendor/stickyKeysHotKey

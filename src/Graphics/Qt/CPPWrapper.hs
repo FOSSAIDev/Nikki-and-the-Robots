@@ -182,6 +182,7 @@ newMainWindow :: Int -> Int -> Int -> IO (Ptr MainWindow)
 newMainWindow swapInterval width height = do
     r <- cppNewMainWindow swapInterval width height
     putMVar _mainWindowRef r
+    modifyMVar_ _windowAliveRef (const $ return True)
     cCallback <- wrapDrawingCallback _stdDrawingCallback
     cppSetDrawingCallbackMainWindow r cCallback
     return r
@@ -192,7 +193,11 @@ foreign import ccall destroyMainWindow :: Ptr MainWindow -> IO ()
 
 withMainWindow :: (MonadIO m, MonadMask m) => Int -> Int -> Int -> (Ptr MainWindow -> m a) -> m a
 withMainWindow swapInterval width height =
-    bracket (io $ newMainWindow swapInterval width height) (io . destroyMainWindow)
+    bracket (io $ newMainWindow swapInterval width height)
+            (\ window -> io $ do
+                modifyMVar_ _windowAliveRef (const $ return False)
+                _ <- tryTakeMVar _mainWindowRef
+                destroyMainWindow window)
 
 foreign import ccall setWindowIcon :: Ptr MainWindow -> Ptr QIcon -> IO ()
 
@@ -515,7 +520,7 @@ foreign import ccall "destroyQPixmap" destroyQPixmap :: Ptr QPixmap -> IO ()
 
 newForeignQPixmap :: Ptr QPixmap -> IO (ForeignPtr QPixmap)
 newForeignQPixmap ptr =
-    Foreign.Concurrent.newForeignPtr ptr (ignore $ postGUIBlocking $ destroyQPixmap ptr)
+    Foreign.Concurrent.newForeignPtr ptr (ignore $ postGUIIfAlive $ destroyQPixmap ptr)
 
 saveQPixmap :: ForeignPtr QPixmap -> String -> QtInt -> IO ()
 saveQPixmap fp file quality =
@@ -678,20 +683,39 @@ postGUI action = do
     mm <- tryReadMVar _mainWindowRef
     case mm of
         Nothing -> error "initialize _mainWindowRef before calling postGUI or postGUIBlocking!"
-        Just window -> do
-            mvar <- newEmptyMVar
-            wrapped <- wrapGuiAction $ do
-              action
-              putMVar mvar ()
-            cppPostGUI window wrapped
-            _ <- forkIO $ do
-              takeMVar mvar
-              freeHaskellFunPtr wrapped
-            return ()
+        Just window -> postGUITo window action
+
+-- | Non-blocking GUI action that safely no-ops once MainWindow teardown starts.
+-- Intended for GC finalizers such as 'destroyQPixmap' that may run after
+-- 'execQApplication' has exited (where 'postGUIBlocking' would deadlock).
+postGUIIfAlive :: IO () -> IO ()
+postGUIIfAlive action =
+    withMVar _windowAliveRef $ \ alive ->
+        when alive $ do
+            mm <- tryReadMVar _mainWindowRef
+            case mm of
+                Nothing -> return ()
+                Just window -> postGUITo window action
+
+postGUITo :: Ptr MainWindow -> IO () -> IO ()
+postGUITo window action = do
+    mvar <- newEmptyMVar
+    wrapped <- wrapGuiAction $ do
+      action
+      putMVar mvar ()
+    cppPostGUI window wrapped
+    _ <- forkIO $ do
+      takeMVar mvar
+      freeHaskellFunPtr wrapped
+    return ()
 
 {-# noinline _mainWindowRef #-}
 _mainWindowRef :: MVar (Ptr MainWindow)
 _mainWindowRef = unsafePerformIO newEmptyMVar
+
+{-# noinline _windowAliveRef #-}
+_windowAliveRef :: MVar Bool
+_windowAliveRef = unsafePerformIO (newMVar False)
 
 foreign import ccall "postGUI" cppPostGUI :: Ptr MainWindow -> FunPtr (IO ()) -> IO ()
 

@@ -10,7 +10,7 @@ Debian-based system, install the native dependencies first:
 ```bash
 sudo apt-get install \
   ca-certificates curl cmake g++ pkg-config \
-  libzip-dev libopenal-dev libsndfile1-dev \
+  libopenal-dev libsndfile1-dev \
   qt6-base-dev libgl-dev
 ```
 
@@ -45,7 +45,7 @@ Run the game in place with:
 for example `BUILD_JOBS=2 ./build-qtwrapper.sh`.
 
 All dependencies outside Stackage LTS 25.2 are vendored under `vendor/`
-(`binary-communicator`, `clocked`, `Hipmunk`, `LibZip`, `network-fancy`,
+(`binary-communicator`, `clocked`, `Hipmunk`, `network-fancy`,
 `sfml-audio`, `stickyKeysHotKey`). `clocked` uses `std::this_thread::sleep_for`
 instead of QtCore, and `sfml-audio` uses Cabal 2.2 `cxx-sources`/`cxx-options`.
 Exception handling uses `exceptions` / `ExceptT`, and legacy `Network` calls
