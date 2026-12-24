@@ -1,4 +1,4 @@
-{-# language Ã¶ MultiParamTypeClasses, DeriveDataTypeable #-}
+{-# language MultiParamTypeClasses, DeriveDataTypeable #-}
 {-# OPTIONS_HADDOCK ignore-exports #-}
 
 -- | An object with some static physical lines for debugging the game mode.

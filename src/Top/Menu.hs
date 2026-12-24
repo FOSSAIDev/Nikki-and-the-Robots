@@ -9,7 +9,7 @@ import Data.List as List
 
 import Text.Logging
 
-import Control.Monad.Error
+import Control.Monad.Except
 
 import System.FilePath
 
@@ -132,7 +132,7 @@ loadingEditorScene :: Application -> LevelFile -> AppState
     -> (EditorScene Sort_ -> AppState) -> AppState
 loadingEditorScene app file abortion follower =
     appState (busyMessage $ p "loading...") $ io $ do
-        eGrounds <- runErrorT $ loadByFilePath (ftoList $ allSorts app) (getAbsoluteFilePath file)
+        eGrounds <- runExceptT $ loadByFilePath (ftoList $ allSorts app) (getAbsoluteFilePath file)
         case eGrounds of
             Right diskLevel ->
                 -- level successfully loaded

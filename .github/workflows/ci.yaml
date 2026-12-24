@@ -13,7 +13,7 @@ on:
 jobs:
   all:
     name: native build and test
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v4
@@ -22,33 +22,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes \
-            ca-certificates curl cmake g++ pkg-config libtinfo5 \
+            ca-certificates curl cmake g++ pkg-config \
             libzip-dev libopenal-dev libsndfile1-dev \
             qt6-base-dev libgl-dev
 
-      - name: Install Stack 2.15.7
+      - name: Install Stack 3.11.1
         run: |
           curl -fL --retry 2 \
-            https://github.com/commercialhaskell/stack/releases/download/v2.15.7/stack-2.15.7-linux-x86_64-bin \
-            -o /tmp/stack-2.15.7
-          sudo install -m 755 /tmp/stack-2.15.7 /usr/local/bin/stack
-          mkdir -p "$HOME/.stack"
-          # Stack 2.15.7 is the last release supporting LTS 7.0 / GHC 8.0.1,
-          # so configure the official Hackage root keys rotated on 2025-07-24.
-          cat > "$HOME/.stack/config.yaml" <<'EOF'
-          package-index:
-            download-prefix: https://hackage.haskell.org/
-            hackage-security:
-              keyids:
-              - 0a5c7ea47cd1b15f01f5f51a33adda7e655bc0f0b0615baa8e271f4c3351e21d
-              - 1ea9ba32c526d1cc91ab5e5bd364ec5e9e8cb67179a471872f6e26f0ae773d42
-              - 51f0161b906011b52c6613376b1ae937670da69322113a246a09f807c62f6921
-              - c7de58fc6a224b92b5b513f26fbb8b370f2d97c7cfe0075a951314a55734be93
-              - d26e46f3b631aae1433b89379a6c68bd417eb5d1c408f0643dcc07757fece522
-              - fe331502606802feac15e514d9b9ea83fee8b6ffef71335479a2e68d84adc6b0
-              key-threshold: 3
-              ignore-expiry: true
-          EOF
+            https://github.com/commercialhaskell/stack/releases/download/v3.11.1/stack-3.11.1-linux-x86_64-bin \
+            -o /tmp/stack-3.11.1
+          sudo install -m 755 /tmp/stack-3.11.1 /usr/local/bin/stack
 
       - name: Build the Qt6 wrapper
         run: |
@@ -63,7 +46,7 @@ jobs:
       - name: Compile the game
         run: |
           cd src
-          stack build nikki --flag nikki:-devel -j1
+          stack build --flag nikki:-devel -j1
 
       - name: Test
         run: |

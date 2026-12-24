@@ -37,10 +37,11 @@ module Utils (
     POSIXTime,
   ) where
 
+import           Control.Monad ((>=>), forM, when)
 import           Control.Monad.Catch (MonadCatch)
 import qualified Control.Monad.Catch as Catch
 import           "mtl" Control.Monad.State hiding (forM_)
-import           "transformers" Control.Monad.Trans.Error (ErrorT(..))
+import           "transformers" Control.Monad.Trans.Except (ExceptT(..))
 import           Control.Applicative ((<|>), Alternative(..))
 import           Control.Arrow ((>>>))
 import           Control.Concurrent
@@ -280,12 +281,12 @@ acc ^^: f = \ r ->
 (>$>) = flip fmap
 
 catchSomeExceptionsErrorT :: MonadCatch m =>
-    (SomeException -> e) -> ErrorT e m a -> ErrorT e m a
-catchSomeExceptionsErrorT convert (ErrorT cmd) =
-    ErrorT $ Catch.catch cmd (return . Left . convert)
+    (SomeException -> e) -> ExceptT e m a -> ExceptT e m a
+catchSomeExceptionsErrorT convert (ExceptT cmd) =
+    ExceptT $ Catch.catch cmd (return . Left . convert)
 
-convertErrorT :: Functor m => (a -> b) -> ErrorT a m o -> ErrorT b m o
-convertErrorT f (ErrorT action) = ErrorT $
+convertErrorT :: Functor m => (a -> b) -> ExceptT a m o -> ExceptT b m o
+convertErrorT f (ExceptT action) = ExceptT $
     (either (Left . f) Right <$> action)
 
 -- api stolen from the package 'errors'
@@ -648,15 +649,6 @@ instance Alternative Strict.Maybe where
     empty = Strict.Nothing
     Strict.Nothing <|> x = x
     (Strict.Just x) <|> _ = Strict.Just x
-
-deriving instance Typeable2 Pair
-deriving instance (Data a, Data b) => Data (Pair a b)
-deriving instance Functor (Pair a)
-deriving instance Foldable (Pair a)
-deriving instance Traversable (Pair a)
-
-instance (NFData a, NFData b) => NFData (Pair a b) where
-    rnf (a :!: b) = rnf a `seq` rnf b
 
 firstStrict :: (a -> b) -> (Pair a c) -> (Pair b c)
 firstStrict f (a :!: c) = f a :!: c

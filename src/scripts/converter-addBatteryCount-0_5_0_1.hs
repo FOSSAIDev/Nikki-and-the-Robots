@@ -8,7 +8,7 @@ import Data.Initial
 import Data.SelectTree
 
 import Control.Monad.Reader
-import Control.Monad.Error
+import Control.Monad.Except
 
 import System.Environment
 import System.FilePath
@@ -40,7 +40,7 @@ addBatteryCount allSorts file = do
 
 countBatteries :: [Sort_] -> FilePath -> IO Int
 countBatteries allSorts levelFile = do
-    eDiskLevel <- runErrorT $ loadByFilePath allSorts levelFile
+    eDiskLevel <- runExceptT $ loadByFilePath allSorts levelFile
     case eDiskLevel of
         Left proses -> error $ unlines $ map unP proses
         Right (DiskLevel grounds _) ->

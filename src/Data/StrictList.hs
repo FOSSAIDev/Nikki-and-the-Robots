@@ -4,6 +4,7 @@ module Data.StrictList where
 
 import           Control.Monad (ap)
 import           Data.Foldable as F
+import           Data.Semigroup (Semigroup(..))
 
 data StrictList a
     = !a :! !(StrictList a)
@@ -12,10 +13,13 @@ data StrictList a
 
 infixr 5 :!
 
+instance Semigroup (StrictList a) where
+    (a :! r) <> bs = a :! (r <> bs)
+    Empty <> bs = bs
+
 instance Monoid (StrictList a) where
     mempty = Empty
-    mappend (a :! r) bs = a :! mappend r bs
-    mappend Empty bs = bs
+    mappend = (<>)
 
 instance Applicative StrictList where
     (<*>) = ap
@@ -25,6 +29,8 @@ instance Monad StrictList where
     m >>= k = F.foldr (mappend . k) Empty m
     m >> k = F.foldr (mappend . (\ _ -> k)) Empty m
     return x = singleton x
+
+instance MonadFail StrictList where
     fail _ = Empty
 
 type SL a = StrictList a

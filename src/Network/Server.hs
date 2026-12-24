@@ -19,8 +19,6 @@ import Control.Concurrent
 import Control.Exception
 import Control.DeepSeq
 
-import System.Locale hiding (defaultTimeLocale)
-
 import Network.Fancy (streamServer, sleepForever, ServerSpec(..))
 import Network.Client
 
@@ -36,7 +34,7 @@ runServer spec serve = do
     inner handle address = do
         bc <- binaryCom handle
         catchProtocolErrorsOnServer bc $ do
-            clientVersion :: Version <- receiveTO bc
+            ProtocolVersion clientVersion <- receiveTO bc
             let serverVersion = protocolVersion (undefined :: serverToClient)
             if clientVersion < serverVersion then do
                 serverLog ("client-version too old: " ++ show clientVersion)

@@ -5,7 +5,7 @@
 module LevelServer.Client where
 
 import           Control.Exception
-import           Control.Monad.Trans.Error
+import           Control.Monad.Trans.Except
 import           Data.Aeson
 import qualified Data.ByteString.Lazy as BSL
 import           Network.Client
@@ -52,7 +52,7 @@ downloadNewLevels app follower =
     appState (busyMessage $ p "downloading levels...") $ io $ networkTry app follower $ do
         dir <- getDownloadedLevelsPath
         -- todo: what in case of an error
-        Right (LevelList levelList) <- runErrorT $ askLevelServer GetLevelList
+        Right (LevelList levelList) <- runExceptT $ askLevelServer GetLevelList
         mapM_ (down dir) levelList
         return follower
   where
@@ -99,7 +99,7 @@ justUploadLevel app follower file =
     appState (busyMessage $ p "uploading...") $ io $ networkTry app follower $ do
         let metadata = encode $ levelMetaData file
         levelData <- readFile $ getAbsoluteFilePath file
-        response <- runErrorT $ askLevelServer $ UploadLevel metadata levelData
+        response <- runExceptT $ askLevelServer $ UploadLevel metadata levelData
         let msgs = case response of
                 Right UploadSucceeded -> [p "Level uploaded!"]
                 Right UploadNameClash ->

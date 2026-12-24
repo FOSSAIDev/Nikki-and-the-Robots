@@ -9,7 +9,8 @@ module Base.Renderable.Scrollable (
 import Data.IORef
 import Data.List
 
-import Control.Concurrent
+import Control.Concurrent.STM (atomically)
+import Control.Concurrent.STM.TChan (TChan, newTChanIO, tryReadTChan, writeTChan)
 import Control.Monad.State (get)
 
 import Graphics.Qt
@@ -59,7 +60,7 @@ scrollingAppState app text follower = NoGUIAppState $ io $ do
 
 scrollable :: Application -> [Prose] -> IO (RenderableInstance, (Int -> Int) -> IO ())
 scrollable app children = do
-    chan <- newChan
+    chan <- newTChanIO
     scrollDownRef <- newIORef 0
     let r = MenuBackground |:>
             (addKeysHint scrollableKeysHint $
@@ -67,11 +68,11 @@ scrollable app children = do
             parentSpacer (\ (Size _w h) -> Size textWidth h) $
             Scrollable children chan scrollDownRef)
         send fun = do
-            writeChan chan fun
+            atomically $ writeTChan chan fun
             updateMainWindow (window app)
     return (renderable r, send)
 
-data Scrollable = Scrollable [Prose] (Chan (Int -> Int)) (IORef Int)
+data Scrollable = Scrollable [Prose] (TChan (Int -> Int)) (IORef Int)
 
 instance Show Scrollable where
     show = const "<Scrollable>"
@@ -102,7 +103,7 @@ instance Renderable Scrollable where
 
 -- | Updates the scrollDown according to the widget size and events.
 -- Returns the current scrollDown.
-updateScrollDown :: ApplicationSounds -> Configuration -> Int -> Chan (Int -> Int) -> IORef Int -> IO Int
+updateScrollDown :: ApplicationSounds -> Configuration -> Int -> TChan (Int -> Int) -> IORef Int -> IO Int
 updateScrollDown sounds config maximalScrollDown chan ref = do
     events <- pollChannel chan
     old <- readIORef ref
@@ -112,15 +113,12 @@ updateScrollDown sounds config maximalScrollDown chan ref = do
     writeIORef ref new
     readIORef ref
 
-pollChannel :: Chan a -> IO [a]
+pollChannel :: TChan a -> IO [a]
 pollChannel chan = do
-    empty <- isEmptyChan chan
-    if empty
-        then return []
-        else do
-            a <- readChan chan
-            r <- pollChannel chan
-            return (a : r)
+    event <- atomically $ tryReadTChan chan
+    case event of
+        Nothing -> return []
+        Just a -> (a :) <$> pollChannel chan
 
 -- | Returns the maximal scrollDown for a given height and child sizes (and actions).
 maximalScrollDown :: Double -> [(Size Double, IO ())] -> Int

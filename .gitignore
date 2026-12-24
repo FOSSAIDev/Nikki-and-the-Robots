@@ -5,7 +5,7 @@
 /src/dist
 /src/cpp/dist
 /src/cpp/.stack-work/
-/vendor/clocked/.stack-work
+/vendor/*/.stack-work
 /src/Graphics/Qt/CPPWrapper_stub.h
 /Nikki-and-the-Robots.tar.gz
 /Nikki-and-the-Robots/

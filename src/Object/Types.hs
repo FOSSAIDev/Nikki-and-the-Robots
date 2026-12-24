@@ -3,7 +3,7 @@
 module Object.Types where
 
 
-import Data.Dynamic
+import Data.Typeable (cast)
 import Data.SelectTree
 
 import Graphics.Qt as Qt

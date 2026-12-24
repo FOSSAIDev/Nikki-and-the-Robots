@@ -28,6 +28,7 @@ module Base.Prose (
 
 
 import Data.Monoid
+import Data.Semigroup (Semigroup(..))
 import Data.Char (chr)
 import Data.Text as Text hiding (all)
 
@@ -49,7 +50,7 @@ headerFontColor :: Color = QtColor 36 110 128 255
 -- (utf8 encoded)
 newtype Prose
     = Prose [(Color, Text)]
-  deriving (Show, Monoid)
+  deriving (Show, Semigroup, Monoid)
 
 colorizeProse :: Color -> Prose -> Prose
 colorizeProse color p =
