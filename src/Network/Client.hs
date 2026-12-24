@@ -50,13 +50,18 @@ instance Binary ProtocolVersion where
         return $ ProtocolVersion $ Version a b
 
 
--- | Can throw IOException and ErrorCall
+-- | Can throw IOException, Timeout, and ErrorCall
 askServer :: forall a b . (Protocol a, Protocol b, Show a, Show b) =>
     String -> PortNumber -> a -> ExceptT String IO b
 askServer host port msg = ExceptT $ do
-    addr : _ <- getAddrInfo (Just defaultHints { addrSocketType = Stream }) (Just host) (Just (show port))
+    addrs <- getAddrInfo (Just defaultHints { addrSocketType = Stream }) (Just host) (Just (show port))
+    addr <- case addrs of
+        a : _ -> return a
+        [] -> throwIO (userError ("could not resolve host: " ++ host))
     h <- bracketOnError (openSocket addr) close $ \ sock -> do
-        connect sock (addrAddress addr)
+        mConn <- timeout (connectTimeout * 10 ^ (6 :: Int)) $
+            connect sock (addrAddress addr)
+        maybe (throwIO Timeout) return mConn
         socketToHandle sock ReadWriteMode
     bc <- binaryCom h
     flushAfter bc $ \ bc -> do
@@ -70,6 +75,10 @@ askServer host port msg = ExceptT $ do
 deepseqIOId :: NFData a => a -> IO a
 deepseqIOId r = deepseq r () `seq` return r
 
+
+-- | in seconds
+connectTimeout :: Int
+connectTimeout = 10
 
 -- | in seconds
 receiveTimeout :: Int

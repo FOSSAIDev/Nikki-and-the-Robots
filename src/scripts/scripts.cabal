@@ -4,7 +4,7 @@ cabal-version: 1.12
 --
 -- see: https://github.com/sol/hpack
 --
--- hash: "'\246\&9\130\204\227r\174\\u3$@3\182\STX\DEL\DC4\198WB\231\148\174\NUL^\210X\251@5\GS"
+-- hash: "B\201\149Df@S\176v\194!So\226U\131\243\134\231\135\NULFT\SYN\141e*/\GS\230\168\165"
 
 name:           scripts
 version:        0.1
@@ -33,7 +33,6 @@ executable writeEmptyTemplateLevel
       Qt6Core
   build-depends:
       FindBin
-    , HTTP >=4000.4
     , Hipmunk >=5.2.0.2
     , LibZip >=0.2.0.1
     , StateVar
@@ -55,6 +54,9 @@ executable writeEmptyTemplateLevel
     , exceptions
     , filepath
     , hashable
+    , http-client
+    , http-client-tls
+    , http-types
     , mtl >=2
     , network
     , network-uri
