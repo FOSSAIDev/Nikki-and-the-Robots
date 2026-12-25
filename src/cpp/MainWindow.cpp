@@ -12,9 +12,6 @@ MainWindow::MainWindow(int swapInterval, int width, int height) {
     this->setLayout(layout);
     resize(width, height);
 
-    QObject::connect(this, SIGNAL(postGUISignal(guiAction*)),
-                     this, SLOT(postGUISlot(guiAction*)));
-
     // child widget
     QSurfaceFormat format = QSurfaceFormat::defaultFormat();
     format.setSwapInterval(swapInterval);
@@ -171,12 +168,8 @@ extern "C" void setDrawingCallbackMainWindow(MainWindow* ptr, drawingCallbackFun
     ptr->generalContext->update();
 };
 
-// the postGUI signal-slot-pair is necessary to execute a command in the
-// GUI thread.
+// Execute an action in the GUI thread via invokeMethod so Qt 6.4 does not
+// drop cross-thread queued calls for unregistered function pointer types.
 void MainWindow::postGUI(guiAction* action) {
-    emit postGUISignal(action);
-};
-
-void MainWindow::postGUISlot(guiAction* action) {
-    action();
+    QMetaObject::invokeMethod(this, [action]() { action(); }, Qt::AutoConnection);
 };

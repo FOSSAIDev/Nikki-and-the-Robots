@@ -54,9 +54,5 @@ public:
 
     // postGUI stuff
     void postGUI(guiAction* action);
-signals:
-    void postGUISignal(guiAction* action);
-public slots:
-    void postGUISlot(guiAction* action);
 
 };

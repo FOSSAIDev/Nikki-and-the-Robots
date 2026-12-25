@@ -41,6 +41,60 @@ jobs:
           cd src
           ./build-qtwrapper.sh
 
+      - name: Test cross-thread postGUI and quitQApplication
+        run: |
+          set -euo pipefail
+          cat > /tmp/test_qtwrapper_postgui.cpp << 'EOF'
+          #include <atomic>
+          #include <cstdio>
+          #include <thread>
+          #include <QThread>
+
+          struct QApplication;
+          struct MainWindow;
+          extern "C" {
+              QApplication* newQApplication(char* name);
+              void destroyQApplication(QApplication* app);
+              int execQApplication(QApplication* app);
+              void quitQApplication();
+              MainWindow* newMainWindow(int swapInterval, int width, int height);
+              void destroyMainWindow(MainWindow* win);
+              void postGUI(MainWindow* win, void (*action)());
+          }
+
+          static std::atomic<bool> g_ran{false};
+          static std::atomic<bool> g_onGuiThread{false};
+          static QThread* g_guiThread = nullptr;
+
+          static void guiCallback() {
+              g_ran = true;
+              g_onGuiThread = (QThread::currentThread() == g_guiThread);
+              quitQApplication();
+          }
+
+          int main() {
+              char name[] = "test";
+              QApplication* app = newQApplication(name);
+              g_guiThread = QThread::currentThread();
+              MainWindow* win = newMainWindow(1, 320, 240);
+              std::thread worker([win]() {
+                  postGUI(win, &guiCallback);
+              });
+              int rc = execQApplication(app);
+              worker.join();
+              destroyMainWindow(win);
+              destroyQApplication(app);
+              printf("rc=%d ran=%d onGuiThread=%d\n", rc, (int)g_ran, (int)g_onGuiThread);
+              return (rc == 0 && g_ran && g_onGuiThread) ? 0 : 1;
+          }
+          EOF
+          g++ -std=c++17 /tmp/test_qtwrapper_postgui.cpp \
+            src/cpp/dist/libqtwrapper.a \
+            $(pkg-config --cflags --libs Qt6OpenGLWidgets Qt6OpenGL Qt6Widgets Qt6Gui Qt6Core) \
+            -o /tmp/test_qtwrapper_postgui
+          QT_QPA_PLATFORM=offscreen timeout 5 /tmp/test_qtwrapper_postgui
+          rm -f /tmp/test_qtwrapper_postgui /tmp/test_qtwrapper_postgui.cpp
+
       - name: Install Haskell dependencies
         run: |
           cd src
@@ -98,6 +152,11 @@ jobs:
           RC=$?
           set -e
           cat /tmp/nikki-appimage-smoke.out
+          if grep -q "Cannot queue arguments" /tmp/nikki-appimage-smoke.out; then
+            echo "AppImage emitted Qt queued-connection warning (postGUI would deadlock!)"
+            rm -f /tmp/nikki-appimage-smoke.out
+            exit 1
+          fi
           rm -f /tmp/nikki-appimage-smoke.out
           if [ "$RC" -ne 124 ]; then
             echo "AppImage smoke test failed with exit code $RC (expected 124)"
